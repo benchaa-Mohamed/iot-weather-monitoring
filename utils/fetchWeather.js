@@ -11,16 +11,30 @@ function isValid(temperature, humidity) {
     && humidity >= 0 && humidity <= 100;
 }
 
+
 async function requestWeather(params) {
   try {
     const { data } = await axios.get(endpoint, {
-      params: { ...location, ...params }, timeout: 10000, maxRedirects: 0
+      params: { ...location, ...params },
+      timeout: 20000
     });
+
     return data;
-  } catch {
-    throw new WeatherError('Open-Meteo est indisponible. Réessaie dans un instant.');
+
+  } catch (error) {
+    console.error('Erreur Open-Meteo :', {
+      code: error.code,
+      status: error.response?.status,
+      message: error.message,
+      details: error.response?.data?.reason
+    });
+
+    throw new WeatherError(
+      'Open-Meteo est indisponible. Réessaie dans un instant.'
+    );
   }
 }
+
 
 class WeatherError extends Error {}
 
