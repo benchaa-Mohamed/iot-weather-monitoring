@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f7f9">
+  <meta name="description" content="Suivi IoT de la température et de l’humidité à Alger. Relevés horaires d’Open-Meteo et collecte à la demande.">
+  <title>Alger · MétéoLab — Mohamed BENCHAA</title>
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="/vendor/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/vendor/chart.js"></script>
+  <script defer src="/script.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+    <symbol id="thermo" viewBox="0 0 24 24"><path d="M14.5 14V5a3.5 3.5 0 1 0-7 0v9a5 5 0 1 0 7 0ZM11 9v8m7-12h2m-2 4h1"/><circle cx="11" cy="17.5" r="1" fill="currentColor"/></symbol>
+    <symbol id="drop" viewBox="0 0 24 24"><path d="M19 14A7 7 0 0 1 5 14c0-4 4.5-8.5 7-12 2.5 3.5 7 8 7 12Z"/><path d="M8.5 14a3 3 0 0 0 2.5 3"/></symbol>
+    <symbol id="refresh" viewBox="0 0 24 24"><path d="M21 4v6h-6M3 20v-6h6M4 9a8.5 8.5 0 0 1 14-3l3 4M3 14l3 4a8.5 8.5 0 0 0 14-3"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18m-12 0V3h6v3m3.5 0-1 15h-11l-1-15m4.5 4v7m4-7v7"/></symbol>
+    <symbol id="left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  </svg>
+  <header class="topbar">
+    <div class="wrap top-inner">
+      <div class="brand"><img src="/logo.svg" width="40" height="40" alt="">MétéoLab</div>
+      <span class="subtitle">Station IoT</span>
+      <div class="identity">Mohamed <b>BENCHAA</b></div>
+      <span class="avatar" aria-hidden="true">MB</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <noscript>Active JavaScript pour charger les relevés météo.</noscript>
+    <section class="hero" aria-labelledby="station">
+      <div class="view" aria-hidden="true"></div>
+      <div class="hero-info">
+        <div class="location">
+          <svg class="icon"><use href="#pin"/></svg>
+          <h1 id="station">Alger, Algérie</h1>
+          <span id="connection" class="status">Connexion…</span>
+        </div>
+        <div class="readings">
+          <div>
+            <div class="label"><svg class="icon warm"><use href="#thermo"/></svg>Température</div>
+            <div class="number"><span id="temperature">—</span><span class="unit">°C</span></div>
+          </div>
+          <div>
+            <div class="label"><svg class="icon cool"><use href="#drop"/></svg>Humidité</div>
+            <div class="number"><span id="humidity">—</span><span class="unit">%</span></div>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="fetchNow" class="primary" type="button" disabled>
+            <svg class="icon"><use href="#refresh"/></svg><span lang="en">Fetch Now</span>
+          </button>
+          <div class="latest">Dernier relevé<time id="timestamp">Chargement…</time></div>
+        </div>
+      </div>
+    </section>
+    <div id="notice" role="status" aria-live="polite" hidden></div>
+
+    <section class="panel trends" aria-labelledby="evolution">
+      <div class="section-header">
+        <h2 id="evolution">Évolution sur 24 h</h2>
+        <div class="switch" role="group" aria-label="Mesure du graphique">
+          <button id="showTemp" type="button" aria-pressed="true"><i class="dot temp"></i>Température</button>
+          <button id="showHumidity" type="button" aria-pressed="false"><i class="dot humid"></i>Humidité</button>
+        </div>
+      </div>
+      <div class="stats">
+        <span>Min. <strong id="min">—</strong></span>
+        <span>Moy. <strong id="mean">—</strong></span>
+        <span>Max. <strong id="max">—</strong></span>
+      </div>
+      <div class="chart">
+        <canvas id="trend" role="img" aria-label="Relevés des 24 dernières heures. Les valeurs sont accessibles dans le tableau."></canvas>
+        <p id="noChart" hidden>Aucun relevé au cours des dernières 24 h.</p>
+      </div>
+    </section>
+
+    <section class="panel history" aria-labelledby="historyTitle">
+      <div class="section-header">
+        <h2 id="historyTitle">Historique <span class="counter" id="count">0</span></h2>
+        <div class="filters">
+          <div class="switch" role="group" aria-label="Période du tableau">
+            <button id="lastDay" type="button" aria-pressed="true">Dernières 24 h</button>
+            <button id="all" type="button" aria-pressed="false">Tout</button>
+          </div>
+          <button id="downloadCsv" type="button" class="secondary" aria-label="Exporter la sélection au format CSV" disabled>
+            <svg class="icon"><use href="#download"/></svg>CSV
+          </button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">Mesures de la station d’Alger par ordre chronologique décroissant</caption>
+          <thead><tr>
+            <th scope="col">Date et heure <span class="utc">(UTC+1)</span></th>
+            <th scope="col"><span class="full">Température</span><span class="short">Temp.</span></th>
+            <th scope="col"><span class="full">Humidité</span><span class="short">Hum.</span></th>
+            <th scope="col">Origine</th>
+            <th scope="col"><span class="sr-only">Action</span></th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p class="empty" id="empty">Chargement des relevés…</p>
+      </div>
+      <div class="pagination" id="pagination" hidden>
+        <span id="range"></span>
+        <div>
+          <button id="prev" class="square" type="button" aria-label="Page précédente"><svg class="icon"><use href="#left"/></svg></button>
+          <span id="page"></span>
+          <button id="next" class="square" type="button" aria-label="Page suivante"><svg class="icon"><use href="#right"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <footer>
+      <span>Station d’Alger &nbsp;·&nbsp; 36,75° N &nbsp; 3,06° E &nbsp;·&nbsp; Heure d’Alger</span>
+      <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Données météo par Open-Meteo <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12"><path d="M2 10 10 2M3 2h7v7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    </footer>
+  </main>
+  <dialog id="deleteDialog" aria-labelledby="deleteTitle">
+    <form id="deleteForm">
+      <h2 id="deleteTitle">Supprimer ce relevé ?</h2>
+      <p id="deleteDetails"></p>
+      <label for="token">Clé de suppression du responsable</label>
+      <input id="token" type="password" autocomplete="off" required maxlength="200">
+      <p id="deleteError" role="alert"></p>
+      <div class="actions">
+        <button class="secondary" type="button" id="cancel">Annuler</button>
+        <button class="primary danger" id="confirmDelete" type="submit">Supprimer</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

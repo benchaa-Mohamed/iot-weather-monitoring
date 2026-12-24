@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 320" preserveAspectRatio="xMaxYMax slice">
+  <title>La baie d’Alger, ses terrasses et le Maqam Echahid</title>
+  <defs>
+    <linearGradient id="sky" x2=".2" y2="1">
+      <stop stop-color="#9dd4ee"/><stop offset=".49" stop-color="#d2ecf1"/><stop offset=".8" stop-color="#ffebca"/>
+    </linearGradient>
+    <linearGradient id="sea" x2=".1" y2="1">
+      <stop stop-color="#73c7d8"/><stop offset="1" stop-color="#3e95b2"/>
+    </linearGradient>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#ffb257"/><stop offset="1" stop-color="#ffce81"/>
+    </linearGradient>
+    <linearGradient id="haze">
+      <stop stop-color="#e6f3fa"/><stop offset=".85" stop-color="#e6f3fa" stop-opacity="0"/>
+    </linearGradient>
+    <g id="gull" fill="none" stroke="#365972" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9">
+      <path d="M0 0q7-1 11 5 1-7 10-9"/>
+    </g>
+    <g id="pine">
+      <path fill="#225868" d="M-1 0c2-11-4-12-5-18l5 6v-9h1l1 12 5-8h1L2-6 1 0"/>
+      <path fill="#286978" d="M-14-18c-3 0-3-7 4-7q5-8 11-5 4-3 9 3c6-1 10 8 5 9q-9 3-14 1-6 2-15-1"/>
+    </g>
+    <g id="cypress"><path fill="#1f5e69" d="M-1 0v-6C-9-9-3-37 0-41 3-36 9-8 1-6v6Z"/></g>
+    <g id="windows" fill="#608298">
+      <rect x="0" width="3.5" height="6"/><rect x="9" width="3.5" height="6"/><rect x="18" width="3.5" height="6"/>
+    </g>
+    <g id="home">
+      <path fill="#b2ced1" d="M30 0h9v29h-9z"/>
+      <path fill="#fffae8" d="M0 0h30v29H0Z"/>
+      <path fill="#f3d6ad" d="M-1 0h32v2H-1Z"/>
+      <use xlink:href="#windows" x="4" y="6"/><use xlink:href="#windows" x="4" y="18"/>
+      <path fill="#7ca7b4" d="M33 6h3v7h-3zM33 18h3v7h-3z"/>
+    </g>
+    <g id="terrace">
+      <use xlink:href="#home" transform="translate(0,7) scale(.9)"/>
+      <use xlink:href="#home" transform="translate(48,3) scale(.85)"/>
+      <use xlink:href="#home" transform="translate(27,-2) scale(.76 1.24)"/>
+      <path fill="#fbefdc" d="M34-8h11v7H34Z"/>
+      <path fill="#a7c6ce" d="M45-8h4v6h-4Z"/>
+      <path fill="#ffe6c2" d="M-2 16h19v14H-2z"/>
+      <path fill="#6a8c9a" d="M3 20h3v5H3zm7 0h3v5h-3z"/>
+    </g>
+    <g id="dome">
+      <path fill="#e9b983" d="M-1-33v-9h2v9z"/>
+      <circle r="1.5" cy="-41" fill="#c07f43"/>
+      <path fill="#fff5d7" d="M-15-18Q-15-31 0-36 15-31 15-18Z"/>
+      <path fill="#c1d3cf" d="M0-36Q15-31 15-18H8Q8-31 0-36Z"/>
+      <path fill="#fffcf1" d="M-17-18h34V0h-34Z"/>
+      <path fill="#b4cdd2" d="M10-18h7V0h-7z"/>
+      <path fill="#507f91" d="M-13-5v-6a2 2 0 0 1 4 0v6zm8 0v-6a2 2 0 0 1 4 0v6zm8 0v-6a2 2 0 0 1 4 0v6z"/>
+    </g>
+    <g id="boat">
+      <path fill="#28576a" d="M-15 0h32l-6 4H-9Z"/>
+      <path fill="#fff9e9" d="M0-36v33h-13q2-17 13-33Z"/>
+      <path fill="#e5f3ef" d="M2-29 14-3H2Z"/>
+    </g>
+    <g id="cloud" fill="#fffaf0">
+      <path d="M0 0q2-6 17-6c4-8 14-10 25-7q14-22 39-4 15-4 21 9 19-2 23 5l27 3Z"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h800v320H0z"/>
+  <circle cx="399" cy="111" r="62" fill="#fff3ce" opacity=".25"/>
+  <circle cx="399" cy="111" r="52" fill="url(#sun)"/>
+  <g opacity=".78">
+    <use xlink:href="#cloud" transform="translate(162 112) scale(1.1 .91)"/>
+    <use xlink:href="#cloud" transform="translate(261 126) scale(.92 .6)"/>
+    <use xlink:href="#cloud" transform="translate(478 100) scale(.85 .67)"/>
+    <use xlink:href="#cloud" transform="translate(704 61) scale(1.1 .9)"/>
+    <path fill="#fff4da" d="m310 132 139-1-98 3Zm101-4 99-3-66 4Z"/>
+  </g>
+  <use xlink:href="#gull" transform="translate(288 64) rotate(12) scale(.8)"/>
+  <use xlink:href="#gull" transform="translate(316 81) rotate(-4) scale(.56)"/>
+  <use xlink:href="#gull" transform="translate(345 57) rotate(-11) scale(.48)"/>
+  <use xlink:href="#gull" transform="translate(490 54) rotate(-10) scale(.8)"/>
+  <use xlink:href="#gull" transform="translate(521 39) rotate(15) scale(.55)"/>
+  <!-- Plans successifs de la baie -->
+  <path fill="#afcdd1" d="M0 143 107 164l65-14 52 17 38-6 21 5 33-3 26 9 43-10 20 2 43-20 23 3 18-4 21 5 75-41 40 30 54 12 80-42 41-4v132H0Z"/>
+  <path fill="#82b4c2" d="M0 176q91-35 145-2l69-7q113 45 189 12l28-5 43-19 39-3 37-21 90 13 160-16v95H0Z"/>
+  <path fill="#6399aa" d="m221 211 69-8 88-7 46-17 27-3 27-13 46-5 33-21 41 8 80-22 40 2 82-29v128H0Z"/>
+  <g opacity=".86">
+    <use xlink:href="#terrace" transform="translate(330 202) scale(.4)"/>
+    <use xlink:href="#terrace" transform="translate(359 195) scale(.48)"/>
+    <use xlink:href="#terrace" transform="translate(394 187) scale(.54)"/>
+    <use xlink:href="#terrace" transform="translate(430 179) scale(.51)"/>
+    <use xlink:href="#terrace" transform="translate(468 169) scale(.5)"/>
+    <use xlink:href="#terrace" transform="translate(489 161) scale(.66)"/>
+    <use xlink:href="#terrace" transform="translate(544 153) scale(.62)"/>
+    <use xlink:href="#terrace" transform="translate(694 125) scale(.65)"/>
+    <use xlink:href="#terrace" transform="translate(735 114) scale(.66)"/>
+    <use xlink:href="#terrace" transform="translate(782 105) scale(.9)"/>
+  </g>
+  <path fill="#437f8b" d="M371 212q71-32 93-31t58-20q16 5 38-8t34-11q21-21 41-6l53 11 112-31v112H370Z"/>
+  <!-- Maqam Echahid -->
+  <g transform="translate(622 34)">
+    <path fill="#9f8065" d="M-1-5H1v17H-1z"/>
+    <path fill="#fff0cb" d="M-4 6h8l5 34-10 25-9-27Z"/>
+    <path fill="#a8826a" d="M-6 7h12V4H-6zm-2 8H8v-3H-8zm-3 9h22v-3h-22zm-3 11h28v-3h-28z"/>
+    <path fill="#c39671" d="M-12 26q22 37 18 79H-5Q-4 58-12 26Z"/>
+    <path fill="#997459" d="M-10 26Q15 71 39 102h-17Q1 59-10 26Z"/>
+    <path fill="#ebbc88" d="M-16 20C-9 54 4 89 23 106h13C13 73-2 38-16 20Z"/>
+    <path fill="#fff0cf" d="M16 19C7 54-6 89-25 106h-15C-13 72 1 33 16 19Z"/>
+    <path fill="#b38e70" d="M16 19C12 47-2 92-19 106h-7C-7 80 4 56 16 19Z"/>
+    <path fill="#fae4c2" d="M-43 103h86v5h-86z"/>
+  </g>
+  <use xlink:href="#pine" transform="translate(565 152) scale(.7)"/>
+  <use xlink:href="#cypress" transform="translate(575 150) scale(.52)"/>
+  <use xlink:href="#pine" transform="translate(673 146) scale(.9)"/>
+  <use xlink:href="#pine" transform="translate(708 152) scale(1.1)"/>
+  <path fill="#336e7d" d="M533 171q39-25 60-25 37-14 86-5l121-15v106H541Z"/>
+  <g>
+    <use xlink:href="#terrace" transform="translate(610 157) scale(.81)"/>
+    <use xlink:href="#terrace" transform="translate(549 163) scale(.83)"/>
+    <use xlink:href="#terrace" transform="translate(508 183) scale(.94)"/>
+    <use xlink:href="#terrace" transform="translate(457 188) scale(.76)"/>
+    <use xlink:href="#terrace" transform="translate(416 199) scale(.65)"/>
+    <use xlink:href="#terrace" transform="translate(375 203) scale(.58)"/>
+    <use xlink:href="#terrace" transform="translate(657 151) scale(1.1)"/>
+    <use xlink:href="#terrace" transform="translate(743 142) scale(1.04)"/>
+    <use xlink:href="#pine" transform="translate(608 198) scale(.92)"/>
+    <use xlink:href="#cypress" transform="translate(564 201) scale(.85)"/>
+    <use xlink:href="#terrace" transform="translate(590 193) scale(1.04)"/>
+    <use xlink:href="#terrace" transform="translate(673 181) scale(1.1)"/>
+  </g>
+  <path fill="url(#sea)" d="M0 215h622L800 320H0Z"/>
+  <path fill="#b4e2e1" d="M0 215h560l-121 3-58 2-48-1-49 4-115-3H0Z"/>
+  <path fill="#3d8eaa" opacity=".8" d="m800 229-232-11-99 4 48 4-33 2 87 5-60 4 63 4-14 4 32 4-53 5 129 13-74 4 121 26 85 3Z"/>
+  <g fill="none" stroke-linecap="round" stroke-width="1.8">
+    <path stroke="#dfebdf" d="M214 229h98m20 6h20m99-10h26m-94 13h47m-121 21h40m-113-13h21m-45 34h85m47 14h20m-50 10h33m81-30h21m12 21h70m-8-41h32m-80-20h28"/>
+    <path stroke="#a0dce0" d="M252 272h72m65-46h44m-153 17h32m101 25h76m-23 17h57m-141 6h36m-33 12h84m80-20h53m-97-35h62m-85-13h35"/>
+    <path stroke="#fce4b3" d="M351 222h25m-40 8h43m-16 4h29m-46 6h29m-21 8h36m-59 7h52m-36 8h23m-36 9h65m-28 6h18m-51 6h17"/>
+  </g>
+  <use xlink:href="#boat" transform="translate(282 251) scale(.56)"/>
+  <use xlink:href="#boat" transform="translate(419 261) scale(.95)"/>
+  <use xlink:href="#boat" transform="translate(468 243) scale(.38)"/>
+  <g fill="#2c7186"><path d="m559 197 39 11 28-5 48 7 126-9v119H675l-67-51-40-23-81-26 53-5Z"/></g>
+  <path fill="#fff2cd" d="m456 212 109 2 100 27-53 6-108-28-48-2Z"/>
+  <use xlink:href="#terrace" transform="translate(522 198) scale(.94 .72)"/>
+  <use xlink:href="#pine" transform="translate(612 237) scale(1.08)"/>
+  <use xlink:href="#terrace" transform="translate(566 213) scale(1.12 .78)"/>
+  <use xlink:href="#terrace" transform="translate(679 213) scale(1.6)"/>
+  <use xlink:href="#cypress" transform="translate(775 222) scale(1.35)"/>
+  <use xlink:href="#dome" transform="translate(641 225) scale(1.14)"/>
+  <use xlink:href="#dome" transform="translate(694 230) scale(1.68)"/>
+  <g transform="translate(739 104)">
+    <path fill="#fffae9" d="M-9 32h18v94H-9z"/>
+    <path fill="#a7c4cb" d="M3 32h6v94H3z"/>
+    <path fill="#386e83" d="M-6 72V50a3 3 0 0 1 6 0v22zm0 24V84a3 3 0 0 1 6 0v12z"/>
+    <path fill="#fff6df" d="M-6 8h12v26H-6z"/>
+    <path fill="#c69260" d="M-9 10 0 0l9 10Zm-3 22h24v4h-24z"/>
+    <path stroke="#986744" d="M0 0v-9"/>
+    <path stroke="#498399" stroke-width="3" d="M-3 17v7m5-7v7"/>
+  </g>
+  <path fill="#fff8e5" d="M612 221h138v50H612Z"/>
+  <path fill="#b3cdd2" d="M721 221h29v50h-29z"/>
+  <path d="M624 251v-12a5 5 0 0 1 10 0v12m8 0v-12a5 5 0 0 1 10 0v12m8 0v-12a5 5 0 0 1 10 0v12m8 0v-12a5 5 0 0 1 10 0v12m8 0v-12a5 5 0 0 1 10 0v12" fill="#47768b"/>
+  <path fill="#eac290" d="M609 221h143v4H609z"/>
+  <use xlink:href="#terrace" transform="translate(738 234) scale(1.35)"/>
+  <path fill="#286574" d="M490 320q45-33 85-32 71-50 127-30 54-22 98-8v70Z"/>
+  <use xlink:href="#pine" transform="translate(608 293) scale(1.59)"/>
+  <use xlink:href="#cypress" transform="translate(754 283) scale(1.49)"/>
+  <use xlink:href="#cypress" transform="translate(773 283) scale(1.73)"/>
+  <use xlink:href="#terrace" transform="translate(655 271) scale(1.64)"/>
+  <use xlink:href="#terrace" transform="translate(558 297) scale(1.54)"/>
+  <path fill="#1b5364" d="M461 320q33-14 53-12 49-21 64 4 26-21 53-6 23-27 63-5 15-25 38-14 28-28 68-30v63Z"/>
+  <use xlink:href="#pine" transform="translate(518 320) scale(1.45)"/>
+  <use xlink:href="#pine" transform="translate(790 287) scale(2)"/>
+  <path fill="url(#haze)" d="M0 0h359v320H0Z"/>
+</svg>

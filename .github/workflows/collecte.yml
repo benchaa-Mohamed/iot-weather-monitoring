@@ -1,0 +1,21 @@
+name: Collecte météo horaire
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 * * * *"
+permissions: {}
+jobs:
+  collect:
+    if: ${{ vars.WEATHER_URL != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      WEATHER_URL: ${{ vars.WEATHER_URL }}
+    steps:
+      - name: Demander le relevé de cette heure
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$WEATHER_URL" =~ ^https://[a-z0-9-]*benchaa[a-z0-9-]*\.onrender\.com/?$ ]] || { echo 'Vérifie WEATHER_URL'; exit 1; }
+          curl --silent --show-error --fail --retry 1 --max-time 130 \
+            --request POST "${WEATHER_URL%/}/api/readings/hourly" | jq -e '.ok == true'

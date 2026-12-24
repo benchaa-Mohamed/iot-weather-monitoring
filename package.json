@@ -1,0 +1,32 @@
+{
+  "name": "benchaa-iot-weather",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PSet 5 - Part 3 | IoT Weather Monitoring, Algiers",
+  "author": "BENCHAA Mohamed",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.13.0 <27"
+  },
+  "scripts": {
+    "start": "node -r ./dns-fix.cjs server.js",
+    "dev": "nodemon server.js",
+    "local": "node scripts/local.js",
+    "test": "node --test \"tests/*.test.js\"",
+    "verify": "node scripts/verify.js",
+    "key": "node -e \"console.log(require('node:crypto').randomBytes(32).toString('hex'))\""
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "axios": "1.23.0",
+    "chart.js": "4.6.3",
+    "dotenv": "17.4.2",
+    "express": "5.3.0",
+    "express-rate-limit": "8.7.6",
+    "mongoose": "9.13.6"
+  },
+  "devDependencies": {
+    "mongodb-memory-server-core": "11.6.0",
+    "nodemon": "3.1.14"
+  }
+}
