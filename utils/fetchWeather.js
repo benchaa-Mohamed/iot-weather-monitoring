@@ -12,28 +12,28 @@ function isValid(temperature, humidity) {
 }
 
 
+
 async function requestWeather(params) {
   try {
     const { data } = await axios.get(endpoint, {
       params: { ...location, ...params },
-      timeout: 20000
+      timeout: 10000,
+      maxRedirects: 0
     });
-
     return data;
-
   } catch (error) {
-    console.error('Erreur Open-Meteo :', {
-      code: error.code,
-      status: error.response?.status,
-      message: error.message,
-      details: error.response?.data?.reason
-    });
+    if (error.response?.status === 429) {
+      throw new WeatherError(
+        'Limite quotidienne Open-Meteo dépassée. Les derniers relevés restent disponibles.'
+      );
+    }
 
     throw new WeatherError(
-      'Open-Meteo est indisponible. Réessaie dans un instant.'
+      'Open-Meteo est temporairement indisponible. Réessaie plus tard.'
     );
   }
 }
+
 
 
 class WeatherError extends Error {}
